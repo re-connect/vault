@@ -20,6 +20,7 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\Process\Process;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 use function Symfony\Component\String\u;
@@ -39,6 +40,7 @@ class DocumentManager
         private readonly TranslatorInterface $translator,
         private readonly BucketService $bucketService,
         private readonly FolderManager $folderManager,
+        private readonly ValidatorInterface $validator,
         //        private readonly string $env,
     ) {
     }
@@ -149,6 +151,22 @@ class DocumentManager
     public function uploadFiles(array $files, Beneficiaire $beneficiary, ?Dossier $folder = null): void
     {
         foreach ($files as $file) {
+            $nameViolations = $this->validator->validatePropertyValue(
+                Document::class,
+                'nom',
+                $file->getClientOriginalName(),
+                ['Default', Document::NAME_VALIDATION_GROUP],
+            );
+            if (count($nameViolations) > 0) {
+                $this->addFlashMessage('danger', $this->translator->trans('document_upload_name_too_long', [
+                    // Flash messages are rendered with |raw: the file name comes from the user
+                    '%fileName%' => htmlspecialchars($file->getClientOriginalName()),
+                    '%limit%' => Document::NAME_MAX_LENGTH,
+                ]));
+
+                continue;
+            }
+
             if (!$this->uploadFile($file, $beneficiary, $folder)) {
                 $this->addFlashMessage('danger', 'error');
             }
