@@ -4,17 +4,18 @@
     Déclaration d'accessibilité RGAA 4.1.2, structure conforme au modèle publié par la DINUM
     (accessibilite.numerique.gouv.fr, « Obligations », « Déclaration d'accessibilité »).
 
-    Valeurs de l'audit final du 27 novembre 2026.
+    Valeurs de l'audit final du 27 novembre 2026, mises à jour le 3 décembre 2026 (critère 13.4 vérifié en ligne,
+    couleurs initiales conservées par Reconnect).
     charter_colors_adopted : true si les teintes proposées pour la charte (PR « contrastes des couleurs »)
     sont en production, false si les couleurs initiales sont conservées. Le taux et la liste des
     non-conformités suivent cette valeur.
     Les dates de la déclaration sont à mettre au jour de la mise en ligne.
     Une fois le formulaire Brevo corrigé et les 7 PDF accessibles en ligne, retirer les lignes
-    correspondantes : le taux passe alors à 97,4 % (teintes adoptées) ou 94,9 % (couleurs initiales).
+    correspondantes : le taux passe alors à 97,5 % (teintes adoptées) ou 94,9 % (couleurs initiales).
 #}
-{% set charter_colors_adopted = true %}
+{% set charter_colors_adopted = false %}
 {% set conformance_status = include('home/accessibility/_conformance_status.html.twig') %}
-{% set conformance_rate = charter_colors_adopted ? '93,6 %' : '92,3 %' %}
+{% set conformance_rate = charter_colors_adopted ? '93,7 %' : '92,4 %' %}
 {% set audit_date = '27 novembre 2026' %}
 {% set statement_date = '27 novembre 2026' %}
 {% set statement_update_date = '27 novembre 2026' %}
