@@ -30,7 +30,8 @@ form.display-required-labels .required > .required-asterisk {
 }
 
 // Fallback for labels rendered by a form theme that does not output the asterisk yet.
-form.display-required-labels label.required:not(:has(> .required-asterisk)):after {
+// Not on the radio buttons of a group: the group legend carries the asterisk.
+form.display-required-labels label.required:not(:has(> .required-asterisk)):not(input[type="radio"] + label):after {
   content: "*";
   color: theme-color('red');
 }
