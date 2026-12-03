@@ -1,5 +1,7 @@
 @import '~intl-tel-input/build/css/intlTelInput.css';
 
+/*!rtl:begin:ignore*/
+
 .iti {
   width: 100%;
 }
@@ -14,6 +16,12 @@
   }
 }
 
+// The phone number field stays left to right in every language (see
+// postcss.config.js): the number and its dial code read left to right.
+[dir="rtl"] .iti {
+  direction: ltr;
+}
+
 //intlTelInput Adjustments
 form input.intl-tel-input {
   padding-left: 80px !important;
@@ -23,3 +31,4 @@ form input.intl-tel-input {
 form input:not([type="submit"]).intl-tel-input {
   padding-left: 80px !important;
 }
+/*!rtl:end:ignore*/
