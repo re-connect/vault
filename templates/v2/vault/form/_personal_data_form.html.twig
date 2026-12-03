@@ -14,6 +14,7 @@
             </div>
         {% endif %}
         {{ form_start(form, {attr: {class: 'display-required-labels'}}) }}
+        {{ include('v2/common/_required_fields_notice.html.twig', {form}) }}
         {{ form_widget(form) }}
         <div class="row mx-1 mt-2">
             {{ link(cancelPath, 'back', 'grey') }}
