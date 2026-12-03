@@ -8,7 +8,7 @@
     app_palette_adopted : true si la nouvelle palette de couleurs de l'application est publiée,
     false sinon. Le taux et la liste des non-conformités suivent cette valeur.
 #}
-{% set app_palette_adopted = true %}
+{% set app_palette_adopted = false %}
 {% set conformance_rate = app_palette_adopted ? '81,6 %' : '76,3 %' %}
 {% set compliant_criteria = app_palette_adopted ? 31 : 29 %}
 {% set audit_date = '27 novembre 2026' %}
