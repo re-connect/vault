@@ -184,6 +184,7 @@ class HomeProvider
         [
             'title' => 'digital_cares_qualiopi_content_title',
             'text' => 'digital_cares_qualiopi_content_text',
+            'paragraphs' => ['digital_cares_qualiopi_content_text_1', 'digital_cares_qualiopi_content_text_2'],
             'img_fileName' => 'digital_cares_qualiopi.png',
             'img_alt' => 'digital_cares_qualiopi_content_img_alt',
             'is_mobile' => false,
@@ -216,6 +217,7 @@ class HomeProvider
         [
             'title' => 'pro_learning_no_prerequisites_title',
             'text' => 'pro_learning_no_prerequisites_text',
+            'paragraphs' => ['pro_learning_no_prerequisites_text_1', 'pro_learning_no_prerequisites_text_2'],
             'img_fileName' => 'pro_learning_workshop_1.png',
             'img_alt' => 'pro_learning_no_prerequisites_img_alt',
             'is_mobile' => false,
@@ -237,6 +239,7 @@ class HomeProvider
         [
             'title' => 'pro_learning_custom_title',
             'text' => 'pro_learning_custom_text',
+            'paragraphs' => ['pro_learning_custom_text_1', 'pro_learning_custom_text_2', 'pro_learning_custom_text_3', 'pro_learning_custom_text_4'],
             'is_mobile' => false,
         ],
     ];

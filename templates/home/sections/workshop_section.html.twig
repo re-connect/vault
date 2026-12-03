@@ -3,13 +3,15 @@
         <div class="row text-primary flex-{{ direction }}">
             <div class="col-12 {{ direction == 'row-reverse' ? 'offset-md-2' : '' }} {{ feature.img_fileName is defined ? 'col-md-5' : 'col-md-12' }} p-3 d-flex flex-column justify-content-center">
                 <h2 class="h2 text-uppercase pb-2">{{ feature.title|trans }}</h2>
-                <p class="pt-2">
-                    {% if feature.annexe_name is defined %}
-                        {{ feature.text|trans({'%url%': path('re_admin_annexe', { url: feature.annexe_name}) })|raw }}
-                    {% else %}
-                        {{ feature.text|trans|raw }}
-                    {% endif %}
-                </p>
+                {% set trans_params = feature.annexe_name is defined ? {'%url%': path('re_admin_annexe', { url: feature.annexe_name})} : {} %}
+                {# One paragraph per key (RGAA 8.9). Falls back to the single text until the keys are translated. #}
+                {% if feature.paragraphs is defined and feature.paragraphs|first|trans != feature.paragraphs|first %}
+                    {% for paragraph in feature.paragraphs %}
+                        <p class="{{ loop.first ? 'pt-2' : '' }}">{{ paragraph|trans(trans_params)|raw }}</p>
+                    {% endfor %}
+                {% else %}
+                    <p class="pt-2">{{ feature.text|trans(trans_params)|raw }}</p>
+                {% endif %}
             </div>
             {% if feature.img_fileName is defined %}
                 <div class="col-12 {{ direction == 'row-reverse' ? '' : 'offset-md-2' }} col-md-5 text-center my-auto">
