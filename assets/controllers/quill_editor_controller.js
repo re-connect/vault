@@ -2,6 +2,7 @@ import { Controller } from '@hotwired/stimulus';
 import Quill from 'quill';
 
 export default class extends Controller {
+  static values = {colorLabel: String};
 
   connect() {
     const input = this.element;
@@ -18,6 +19,7 @@ export default class extends Controller {
     this.quill.clipboard.dangerouslyPasteHTML(input.value)
 
     this.handleFocusOnEditor();
+    this.nameColorPicker(editorDiv);
 
     this.quill.on('text-change', () => {
       input.value = this.quill.container.firstChild.innerHTML;
@@ -45,6 +47,19 @@ export default class extends Controller {
       'outdent code-block': null,
       'table tab': null,
     };
+  }
+
+  // The colour picker is a custom Quill widget with no accessible name (RGAA 7.1).
+  nameColorPicker(editorDiv) {
+    if (!this.colorLabelValue) {
+      return;
+    }
+    const toolbar = editorDiv.previousElementSibling;
+    const pickerLabel = toolbar?.querySelector('.ql-color .ql-picker-label');
+    if (pickerLabel) {
+      pickerLabel.setAttribute('aria-label', this.colorLabelValue);
+      pickerLabel.setAttribute('title', this.colorLabelValue);
+    }
   }
 
   createEditorDiv(input) {
