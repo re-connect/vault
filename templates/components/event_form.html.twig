@@ -1,7 +1,8 @@
 {% form_theme form 'v2/vault/form_themes/personnal_data_theme.html.twig' %}
 
 <div{{ attributes }}>
-    {{ form_start(form) }}
+    {{ form_start(form, {attr: {class: 'display-required-labels'}}) }}
+    {{ include('v2/common/_required_fields_notice.html.twig', {form}) }}
     {{ form_row(form.nom) }}
     {{ form_row(form.date, {'attr': {'data-live-ignore': true}}) }}
     {{ form_row(form.timezone) }}

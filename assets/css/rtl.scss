@@ -21,6 +21,36 @@
     unicode-bidi: plaintext;
   }
 
+  // A block whose text falls back to French would then be aligned to the left,
+  // next to translated blocks aligned to the right. Align blocks as their
+  // parent does instead. Zero specificity: any alignment set by the site or by
+  // Bootstrap (text-center...) still wins.
+  @at-root :where([dir="rtl"]) :where(p, li, h1, h2, h3, h4, h5, h6, th, td) {
+    text-align: match-parent;
+    text-align: -webkit-match-parent;
+  }
+
+  // Steps of the beneficiary creation: the circle stays on the side of the
+  // vertical line even when the step name falls back to French. Only the name
+  // (in its own span) takes the direction of its text.
+  .breadcrumb-step .btn {
+    unicode-bidi: isolate;
+  }
+
+  // postcss-rtlcss mirrors Bootstrap's .pe-0 / .ps-0 by setting both paddings
+  // to 0. On a grid column, the side that is not removed loses its gutter, and
+  // two columns stick together (search field and centre filter of the
+  // professional lists). Give that side its gutter back.
+  .row > [class*="col"].pe-0:not([class*="ps-"]):not([class*="px-"]) {
+    /*!rtl:ignore*/
+    padding-right: calc(var(--bs-gutter-x) * .5) !important;
+  }
+
+  .row > [class*="col"].ps-0:not([class*="pe-"]):not([class*="px-"]) {
+    /*!rtl:ignore*/
+    padding-left: calc(var(--bs-gutter-x) * .5) !important;
+  }
+
   // E-mail addresses, user names, passwords and phone numbers are typed left
   // to right whatever the interface language.
   input[type="email"],
