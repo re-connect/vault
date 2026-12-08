@@ -11,7 +11,7 @@ scheb_two_factor:
     trusted_device:
       enabled: true
       lifetime: '%2fa_trusted_device_lifetime%'
-      cookie_name: trusted_device
+      cookie_name: '%env(TRUSTED_DEVICE_COOKIE_NAME)%'
       cookie_secure: true
 two_factor_text:
     enabled: true
