@@ -759,4 +759,12 @@ sitemap_home: Accueil
 sitemap_legal_information: Informations légales
 a11y_close: Fermer
 temporary_password_beneficiary: Votre compte a été créé par un professionnel avec un mot de passe temporaire. Pour protéger vos données, choisissez votre propre mot de passe.
-document_name_too_long: Nom trop long (maximum {{ limit }} caractères).
+a11y_text_color:
+digital_cares_qualiopi_content_text_1: Adaptation permanente aux besoins de nos publics, approche ludique, apport théorique et mise en œuvre pratique… Conçus avec et pour les bénéficiaires des structures sociales, tous nos ateliers visent à les aider à mieux maîtriser les outils numériques et à devenir autonomes dans leurs pratiques. Pour qu’ils.elles y parviennent, nous nous engageons à leur proposer des formations de qualité, au plus près de leurs besoins.
+digital_cares_qualiopi_content_text_2: 'La certification qualité a été délivrée au titre de la catégorie d’action suivante : Actions de formation. <a href="%url%" target="_blank">Consulter le certificat</a>'
+pro_learning_no_prerequisites_text_1: Nos formations sont conçues pour être accessibles à chacun.ne sans prérequis nécessaire. Cette approche permet à toutes les personnes, qu’elles soient en difficulté ou simplement peu familières avec le numérique, de se sentir légitimes et capables d’apprendre.
+pro_learning_no_prerequisites_text_2: Nos formateur·rice·s, fort·e·s d’une solide expérience terrain, savent s’adapter à tous types de  freins pour créer un environnement d’apprentissage bienveillant, rassurant et stimulant.
+pro_learning_custom_text_1: Vous utilisez des outils spécifiques dans votre structure ? Nous concevons des <b>formations sur mesure</b>, centrées sur vos logiciels ou vos plateformes.
+pro_learning_custom_text_2: '<b>Prenez rendez-vous avec notre équipe</b> : nous prenons le temps de <b>recueillir vos besoins</b>, de comprendre vos usages et vos contraintes, afin de concevoir une formation <b>personnalisée, opérationnelle et immédiatement utile</b> pour vos équipes.'
+pro_learning_custom_text_3: 'Notre engagement : accompagner chaque personne, quel que soit son niveau ou ses freins, vers une utilisation sereine et efficace du numérique. Parce qu’une société inclusive, c’est une société où chacun.e a les mêmes chances d’accès à la connaissance et aux outils du quotidien.'
+pro_learning_custom_text_4: <b>Une formation certifiée Qualiopi.</b>
